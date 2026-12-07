@@ -13,8 +13,8 @@ pytestmark = pytest.mark.ui
 @pytest.mark.smoke
 def test_customer_can_log_in(page: Page):
     LoginPage(page).open().login(settings.customer_email, settings.customer_password)
-
-    AccountPage(page).expect_loaded()
+    accountpage = AccountPage(page)
+    accountpage.expect_loaded(accountpage.path,accountpage.page_load_element)
 
 
 @pytest.mark.parametrize("credentials", INVALID_LOGINS)
@@ -39,4 +39,5 @@ def test_empty_form_shows_required_field_errors(page: Page):
 
 def test_saved_session_opens_account_without_logging_in(customer_page: Page):
     """Proves the saved login state works: no login form, straight to the account."""
-    AccountPage(customer_page).open().expect_loaded()
+    accountpage = AccountPage(customer_page).open()
+    accountpage.expect_loaded(accountpage.path,accountpage.page_load_element)
