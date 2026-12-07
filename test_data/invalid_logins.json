@@ -1,0 +1,12 @@
+[
+  {
+    "id": "wrong-password",
+    "email": "customer@practicesoftwaretesting.com",
+    "password": "not-the-password"
+  },
+  {
+    "id": "unknown-email",
+    "email": "nobody-here@example.com",
+    "password": "welcome01"
+  }
+]

@@ -1,0 +1,48 @@
+name: Toolshop tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:        # run by hand from the Actions tab
+  schedule:
+    - cron: "17 6 * * 1-5"  # weekday morning run, catches changes to the live site
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ui]   # three parallel jobs, one per test layer
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run ${{ matrix.suite }} tests
+        run: >
+          pytest -m ${{ matrix.suite }}
+          -n auto
+          --reruns 1 --reruns-delay 2
+          --html=reports/${{ matrix.suite }}-report.html
+
+      - name: Upload report and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.suite }}-results
+          path: |
+            reports/
+            test-results/
+          retention-days: 14
