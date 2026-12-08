@@ -12,7 +12,7 @@ class HomePage(BasePage):
         self.search_button = page.get_by_test_id("search-submit")
         self.product_names = page.get_by_test_id("product-name")
 
-    def open(self):
+    def diropen(self):
         super().open()
         # Products load from the API after the page opens; wait for them.
         expect(self.product_names.first).to_be_visible()
