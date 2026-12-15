@@ -7,11 +7,11 @@ etc.; the ones below add Toolshop-specific setup.
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import Playwright
+from playwright.sync_api import Playwright, Page
 
 from api.toolshop_api import ToolshopApi
 from config.settings import settings
-from pages import AccountPage, LoginPage, base_page
+from pages import AccountPage, LoginPage, base_page, HomePage
 
 
 # ---------- Browser setup ----------
@@ -44,6 +44,7 @@ def logged_in_page(new_context):
 
     # 3. Close the browser
     context.close()
+
 
 
 # ---------- API setup ----------
@@ -104,3 +105,7 @@ def customer_page(new_context, customer_storage_state):
     """
     context = new_context(storage_state=customer_storage_state)
     return context.new_page()
+
+@pytest.fixture()
+def home(page):
+     return HomePage(page).open()

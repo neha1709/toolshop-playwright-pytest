@@ -15,7 +15,7 @@ class HandToolsPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
         self.page_title = page.get_by_test_id("page-title")
-        self.categories_button = page.get_by_role("button").filter(has_text="Categories")
+
         self.handstools_dropdown = page.get_by_test_id("nav-hand-tools")
         self.page_load_element =page.get_by_test_id("page-title").filter(has_text="Hand Tools")
 

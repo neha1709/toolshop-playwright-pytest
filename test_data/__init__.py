@@ -21,3 +21,7 @@ def as_params(rows: list[dict]):
 
 INVALID_LOGINS = as_params(load_json("invalid_logins.json"))
 CONTACT_INFO = as_params(load_json("contact_info.json"))
+
+CATEGORY_TREE = load_json("categories.json")              # the whole dictionary
+MAIN_CATEGORIES = list(CATEGORY_TREE.keys())             # ["Hand Tools", "Power Tools", "Other"]
+SUB_CATEGORIES = [sub for subs in CATEGORY_TREE.values() for sub in subs]   # all 16 sub-categories in one list

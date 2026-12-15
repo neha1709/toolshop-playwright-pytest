@@ -14,8 +14,18 @@ pytestmark = pytest.mark.ui
 
 @pytest.mark.parametrize("contactinfo", CONTACT_INFO)
 
-def test_contact_form(customer_page:Page,contactinfo:dict):
+def test_contact_form(page:Page,contactinfo:dict):
 
-    account_page = AccountPage(customer_page).open()
-    contact_page = ContactPage(customer_page)
-    contact_page.submit_contact_form(contactinfo["first_name"], contactinfo["last_name"], contactinfo["email"], contactinfo["subject"], contactinfo["message"])
+    contact_page = ContactPage(page).open()
+    field_name = contactinfo["input"]
+    contact_page.submit_contact_form(field_name["first_name"], field_name["last_name"], field_name["email"], field_name["subject"], field_name["message"])
+    expected = contactinfo["expected"]
+    if expected.get("success"):
+        expect(contact_page.success_message).to_be_visible()
+
+    else:
+        actual_errors = contact_page.get_error_messages()
+        for message in expected["error_message"]:
+            assert message in actual_errors
+
+

@@ -1,0 +1,24 @@
+{
+  "Hand Tools": [
+    "Hammer",
+    "Hand Saw",
+    "Wrench",
+    "Screwdriver",
+    "Pliers",
+    "Chisels",
+    "Measures"
+  ],
+  "Power Tools": [
+    "Grinder",
+    "Sander",
+    "Saw",
+    "Drill"
+  ],
+  "Other": [
+    "Tool Belts",
+    "Storage Solutions",
+    "Workbench",
+    "Safety Gear",
+    "Fasteners"
+  ]
+}

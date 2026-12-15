@@ -1,11 +1,50 @@
 [
-
   {
-      "id": "Valid_form",
+    "id": "Valid_form",
+    "input": {
       "first_name": "FirstN",
       "last_name": "LastN",
       "email": "test@example.com",
       "subject": "customer-service",
       "message": "Hello, I have a question about my recent order please."
+    },
+
+      "expected":{
+        "success": true
+      }
+
+
+  },
+  {
+    "id": "Missing_Subject",
+    "input": {
+      "first_name": "FirstN",
+      "last_name": "LastN",
+      "email": "test@example.com",
+      "subject": null,
+      "message": "Hello, I have a question about my recent order please."
+    },
+
+      "expected": {
+        "error_message": ["Subject is required"]
+      }
+
+  },
+  {
+    "id": "Missing_Subject_message",
+    "input": {
+      "first_name": "FirstN",
+      "last_name": "LastN",
+      "email": "test@example.com",
+      "subject": null,
+      "message": ""
+    },
+    "expected": {
+      "error_message": [
+          "Subject is required",
+          "Message is required"
+        ]
+      }
+
   }
 ]

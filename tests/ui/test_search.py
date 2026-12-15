@@ -8,8 +8,8 @@ pytestmark = pytest.mark.ui
 
 @pytest.mark.smoke
 @pytest.mark.parametrize("term", ["pliers", "hammer"])
-def test_search_shows_only_matching_products(page: Page, term: str):
-    home = HomePage(page).open()
+def test_search_shows_only_matching_products(customer_page, term: str):
+    home = HomePage(customer_page).open()
 
     home.search(term)
 
@@ -19,8 +19,8 @@ def test_search_shows_only_matching_products(page: Page, term: str):
     assert not not_matching, f"Products not matching '{term}': {not_matching}"
 
 
-def test_search_with_no_match_shows_no_products(page: Page):
-    home = HomePage(page).open()
+def test_search_with_no_match_shows_no_products(customer_page):
+    home = HomePage(customer_page).open()
 
     home.search("xyz-no-such-tool-123")
 

@@ -9,8 +9,8 @@ from test_data import INVALID_LOGINS
 
 pytestmark = pytest.mark.ui
 
-def test_signout(logged_in_page:Page):
+def test_signout(customer_page:Page):
 
-    account_page = AccountPage(logged_in_page)
+    account_page = AccountPage(customer_page).open()
     account_page.click_sign_out()
 

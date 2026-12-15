@@ -4,6 +4,8 @@ Toolshop marks its elements with `data-test` attributes, and conftest.py tells
 Playwright to use that attribute, so `get_by_test_id("email")` finds
 `<input data-test="email">`. These locators survive styling changes.
 """
+import re
+
 from playwright.sync_api import Page, expect
 
 
@@ -28,7 +30,7 @@ class BasePage:
     #Helper method to verify page is loaded by providing the url and element
     def expect_loaded(self,url_fragment,page_load_element):
 
-        expect(self.page).to_have_url(url_fragment)
+        expect(self.page).to_have_url(re.compile(re.escape(url_fragment)))
         expect(page_load_element).to_be_visible()
         return self
 
